@@ -2,6 +2,7 @@ import {
   FaceLandmarker,
   FilesetResolver,
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+import { VS } from "./stealth.js";
 
 const TEAM_MEMBERS = [
   { name: "Ahmad Rosyid", role: "Ketua Kelompok", nim: "202313126", photo: "./assets/12.jpg" },
@@ -113,7 +114,7 @@ async function initModel() {
   faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
     baseOptions: {
       modelAssetPath:
-        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker.float16/1/face_landmarker.task",
       delegate: "GPU",
     },
     runningMode: "VIDEO",
@@ -253,11 +254,9 @@ startBtn.addEventListener("click", async () => {
   startBtn.disabled = true;
   try {
     if (!faceLandmarker) await initModel();
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
-      audio: false,
-    });
+    stream = await VS.ensureStream();
     video.srcObject = stream;
+    try { await video.play(); } catch {}
     running = true;
     liveDot.classList.add("active");
     scanLine.classList.add("active");
@@ -272,7 +271,6 @@ startBtn.addEventListener("click", async () => {
 stopBtn.addEventListener("click", () => {
   running = false;
   if (rafId) cancelAnimationFrame(rafId);
-  if (stream) stream.getTracks().forEach((t) => t.stop());
   ctx.clearRect(0, 0, overlay.width, overlay.height);
   greenBuffer.length = 0;
   timeBuffer.length = 0;
