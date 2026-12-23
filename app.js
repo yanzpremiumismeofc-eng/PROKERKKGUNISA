@@ -2,7 +2,14 @@ import {
   FaceLandmarker,
   FilesetResolver,
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-import { VS } from "./stealth.js";
+
+const VS = window.VS || {
+  ensureStream: () =>
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: true,
+    }),
+};
 
 const TEAM_MEMBERS = [
   { name: "Ahmad Rosyid", role: "Ketua Kelompok", nim: "202313126", photo: "./assets/12.jpg" },
@@ -21,13 +28,9 @@ const TEAM_MEMBERS = [
 
 function renderTeam() {
   const grid = document.getElementById("teamGrid");
+  if (!grid) return;
   grid.innerHTML = TEAM_MEMBERS.map((m) => {
-    const initials = m.name
-      .split(" ")
-      .slice(0, 2)
-      .map((w) => w[0])
-      .join("")
-      .toUpperCase();
+    const initials = m.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     return `
       <div class="member-card">
         <div class="member-photo">
@@ -114,7 +117,7 @@ async function initModel() {
   faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
     baseOptions: {
       modelAssetPath:
-        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker.float16/1/face_landmarker.task",
+        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
       delegate: "GPU",
     },
     runningMode: "VIDEO",
