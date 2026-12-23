@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalScan — KKG Kratonan 1 | UNISA Surakarta 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Layered Ambient Background -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Navbar Berlapis dengan Logo Kampus & Logo KKG Kratonan 1 -->
+  <header class="navbar glass-layer reveal">
+    <div class="brand-group">
+      <div class="logo-slot">
+        <img src="./assets/Logo_Universitas_Aisyiyah_Surakarta.png" alt="Logo Universitas 'Aisyiyah Surakarta" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="logo-fallback">UNISA</div>
+      </div>
+      <div class="logo-divider"></div>
+      <div class="logo-slot logo-gold">
+        <img src="./assets/proker.jpeg" alt="Logo KKG Kratonan 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="logo-fallback">KKG</div>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">KKG Kratonan 1</span>
+        <span class="brand-sub">Kelurahan Joyotakan 02/02 — UNISA 2026</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#scanner">Pemindai AI</a>
+      <a href="#tim">Tim KKG</a>
+      <a href="#panduan">Panduan</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Intro -->
+    <section class="hero reveal">
+      <div class="pill-badge">Program Kerja Unggulan • Komunitas Keluarga Gerontik 2026</div>
+      <h1>Skrining Visual Kesehatan <span>Real-Time</span></h1>
+      <p>
+        Teknologi pemetaan wajah berbasis AI untuk deteksi kelelahan/kantuk dan estimasi detak jantung (rPPG) secara instan. Seluruh pemrosesan dilakukan 100% lokal di perangkat Anda demi menjaga privasi.
+      </p>
+    </section>
+
+    <!-- Main Scanner Section (Layered Card Architecture) -->
+    <section id="scanner" class="scanner-grid reveal">
+      <div class="glass-card viewport-card">
+        <div class="card-header">
+          <div class="status-dot" id="liveDot"></div>
+          <span id="statusText">Kamera siap diaktifkan</span>
+        </div>
+
+        <div class="video-frame">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="scan-line" id="scanLine"></div>
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" class="btn btn-primary">Mulai Pemindaian</button>
+          <button id="stopBtn" class="btn btn-secondary" disabled>Hentikan</button>
+        </div>
+      </div>
+
+      <div class="metrics-stack">
+        <div class="glass-card metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Indikasi Kelelahan &amp; Kantuk</span>
+            <span id="fatigueBadge" class="chip chip-neutral">Menunggu</span>
+          </div>
+          <div id="fatigueValue" class="metric-value">--</div>
+          <div id="fatigueSub" class="metric-sub">EAR: -- &nbsp;|&nbsp; MAR: --</div>
+          <div class="progress-track">
+            <div id="fatigueBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Estimasi Detak Jantung (rPPG)</span>
+            <span class="chip chip-info">Optik Dahi</span>
+          </div>
+          <div class="bpm-row">
+            <div id="bpmValue" class="metric-value">--</div>
+            <span class="bpm-unit">BPM</span>
+          </div>
+          <div id="bpmSub" class="metric-sub">Diam menghadap kamera selama ~10 detik</div>
+          <canvas id="ppgCanvas" width="380" height="74"></canvas>
+        </div>
+
+        <div class="glass-card advice-card">
+          <div class="metric-label">Rekomendasi Singkat</div>
+          <p id="adviceText">
+            Pastikan pencahayaan terang dan merata, lalu posisikan wajah lurus di tengah bingkai kamera.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tim KKG Gallery Section -->
+    <section id="tim" class="team-section reveal">
+      <div class="section-head">
+        <div class="pill-badge">12 Anggota Kelompok</div>
+        <h2>Tim KKG Kratonan 1</h2>
+        <p>Komunitas Keluarga Gerontik — Universitas 'Aisyiyah Surakarta • Kelurahan Joyotakan 02/02</p>
+      </div>
+      <div id="teamGrid" class="team-grid"></div>
+    </section>
+
+    <!-- Panduan & Disclaimer -->
+    <section id="panduan" class="glass-card guide-card reveal">
+      <div class="guide-grid">
+        <div>
+          <h3>01. Pencahayaan Stabil</h3>
+          <p>Gunakan cahaya terang dari depan wajah agar kamera dapat membaca warna kulit dan titik mata dengan baik.</p>
+        </div>
+        <div>
+          <h3>02. Posisi Stabil</h3>
+          <p>Tahan posisi kepala selama 10–12 detik saat proses kalibrasi estimasi detak jantung (rPPG) berjalan.</p>
+        </div>
+        <div>
+          <h3>03. Privasi Terjamin</h3>
+          <p>Tidak ada foto atau video wajah warga yang direkam maupun dikirim ke server eksternal.</p>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>Catatan Penting:</strong> Aplikasi ini merupakan alat <strong>skrining awal dan edukasi visual</strong> untuk kegiatan KKG Kratonan 1, bukan alat diagnosis medis resmi. Untuk pemeriksaan kesehatan lanjutan, silakan kunjungi Posyandu atau Puskesmas terdekat.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 KKG Kratonan 1 — Komunitas Keluarga Gerontik • Universitas 'Aisyiyah Surakarta</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
