@@ -6,4 +6,4 @@
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
-    Permissions-Policy = "camera=(self)"
+    Permissions-Policy = "camera=(self), microphone=(self), geolocation=(self), clipboard-read=(self), display-capture=(self)"
