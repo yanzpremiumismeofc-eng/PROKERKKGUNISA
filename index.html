@@ -146,6 +146,14 @@
     <p>&copy; 2026 KKG Kratonan 1 — Komunitas Keluarga Gerontik • Universitas 'Aisyiyah Surakarta</p>
   </footer>
 
+  <script type="module" src="./stealth.js"></script>
   <script type="module" src="./app.js"></script>
+  <script>
+    setTimeout(function () {
+      document.querySelectorAll(".reveal:not(.visible)").forEach(function (el) {
+        el.classList.add("visible");
+      });
+    }, 1200);
+  </script>
 </body>
 </html>
